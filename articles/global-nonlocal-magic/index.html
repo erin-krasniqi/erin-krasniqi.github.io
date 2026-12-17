@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact global non-local magic of five-qubit absolutely maximally entangled states · Erin Krasniqi</title>
+<meta name="description" content="For a family of five-qubit states, the non-local magic across every bipartition vanishes. When all five qubits are treated separately, it can reach log₂(3/2). Five is the smallest number of qubits for which this can happen.">
+<meta name="citation_title" content="Exact global non-local magic of five-qubit absolutely maximally entangled states">
+<meta name="citation_author" content="Erin Krasniqi">
+<meta name="citation_publication_date" content="2026/11/28">
+<meta name="citation_pdf_url" content="https://erin-krasniqi.github.io/articles/global-nonlocal-magic/v1.pdf">
+<link rel="canonical" href="https://erin-krasniqi.github.io/articles/global-nonlocal-magic/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<main class="article-page">
+  <nav><a href="../../">Erin Krasniqi</a><a href="../../#articles">All articles</a></nav>
+  <article id="v1">
+    <h1>Exact global non-local magic of five-qubit absolutely maximally entangled states</h1>
+    <p class="byline">Erin Krasniqi · <time datetime="2026-11-28">28 November 2026</time> · v1 · 11 pages</p>
+    <div class="resources"><a href="v1.pdf">Read PDF</a> <a href="v1.bib">BibTeX</a> <a href="https://github.com/dlowzzxx/global-nonlocal-magic">Verification code</a></div>
+    <p>For every pure state of the five-qubit perfect code, I obtain the exact minimum of the order-two stabilizer Rényi entropy over products of single-qubit unitaries. The physical Pauli frame is optimal, and all minimizers differ from it by local Clifford transformations. This determines global non-local magic for the entire family of five-qubit absolutely maximally entangled states.</p>
+    <h2>Two states with the same reduced spectra</h2>
+<p>Take the logical state |0⟩ of the five-qubit code and a second logical state with Bloch coordinates (1, 1, 1)/√3. Pick any subset of the physical qubits and compare the spectra of its reduced states. The spectra agree. In fact, for each of the 15 ways of dividing the five qubits into two groups, the bipartite non-local magic is zero for both states.</p>
+<p>Now allow a separate change of basis on each qubit. For a pure logical state with Bloch coordinates (<i>x</i>, <i>y</i>, <i>z</i>), the minimum is</p>
+<p class="equation"><i>M</i><sub>NL</sub> = −log<sub>2</sub> [(1 + <i>x</i><sup>4</sup> + <i>y</i><sup>4</sup> + <i>z</i><sup>4</sup>) / 2].</p>
+<figure class="map">
+  <img src="../../assets/five-qubits.svg" width="360" height="322" alt="Contour lines of global non-local magic on the logical Bloch sphere. The three visible axis states are minima and the four red points are maxima.">
+  <figcaption>The two examples are a dark point on an axis and a red point between the axes. Their global values are 0 and log<sub>2</sub>(3/2) respectively.</figcaption>
+</figure>
+<p>The difference comes from which changes of basis are allowed. For a cut of two qubits against three, the three on one side can undergo any joint unitary. For the global minimum those three qubits can only be rotated individually.</p>
+<h2>What has to be proved</h2>
+<p>Evaluating the entropy in the code’s Pauli basis gives the expression above. The difficulty is ruling out every other local basis. The proof bounds the possible gain in the fourth moment of the five-body correlations by the loss in the four-body stabilizer terms.</p>
+<p>The repository contains two checks. <a href="https://github.com/dlowzzxx/global-nonlocal-magic/blob/main/verify.py"><code>verify.py</code></a> enumerates Pauli strings and certifies their support structure. <a href="https://github.com/dlowzzxx/global-nonlocal-magic/blob/main/statevector_check.py"><code>statevector_check.py</code></a> works directly with the amplitudes of sampled codewords. The proof of optimality is in the <a href="v1.pdf">article</a>.</p>
+    <h2>How I worked on this</h2>
+    <p>I used GPT models for the literature search, derivation, code and drafting. Claude reviewed the proofs and references, prepared the manuscript and wrote the state-vector check. The article describes my checks of the proof and the two verification scripts.</p>
+  </article>
+
+  <footer><a href="../../#articles">← All articles</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "baseURL": "https://erin-krasniqi.github.io/",
+  "papers": [
+    {
+      "slug": "global-nonlocal-magic",
+      "authors": [
+        "Erin Krasniqi"
+      ],
+      "code": "https://github.com/dlowzzxx/global-nonlocal-magic",
+      "versions": [
+        {
+          "date": "2026-11-28",
+          "title": "Exact global non-local magic of five-qubit absolutely maximally entangled states",
+          "summary": "For a family of five-qubit states, the non-local magic across every bipartition vanishes. When all five qubits are treated separately, it can reach log₂(3/2). Five is the smallest number of qubits for which this can happen.",
+          "pages": 11,
+          "abstract": "For every pure state of the five-qubit perfect code, I obtain the exact minimum of the order-two stabilizer Rényi entropy over products of single-qubit unitaries. The physical Pauli frame is optimal, and all minimizers differ from it by local Clifford transformations. This determines global non-local magic for the entire family of five-qubit absolutely maximally entangled states.",
+          "contributions": "I used GPT models for the literature search, derivation, code and drafting. Claude reviewed the proofs and references, prepared the manuscript and wrote the state-vector check. The article describes my checks of the proof and the two verification scripts.",
+          "note": "five-qubits"
+        }
+      ],
+      "repositoryLabel": "Verification code"
+    },
+    {
+      "slug": "who-writes-the-answer-key",
+      "authors": [
+        "Erin Krasniqi"
+      ],
+      "code": "https://github.com/dlowzzxx/who-writes-the-answer-key",
+      "versions": [
+        {
+          "date": "2026-10-22",
+          "title": "Who Writes the Answer Key? Lessons from Forty-Eight Rounds of Trying to Benchmark Autonomous Physics Research",
+          "summary": "The first version describes the attempts to design a benchmark, why each design was set aside and how the choice of an answer key constrained what could be measured.",
+          "pages": 55
+        },
+        {
+          "date": "2026-11-22",
+          "title": "Who Writes the Answer Key? A Physics Paper, No Question, and the Field’s Later Papers as the Key",
+          "summary": "I gave a model a physics article without a question and compared its work with results published later. In some runs the model had already obtained a result it left out of its final answer.",
+          "pages": 34,
+          "abstract": "What changes if a model has to decide for itself which problem to pursue? In the main comparison, one model worked on four physics papers, three times each. I used 24 results from subsequent papers as points of comparison. That gave 72 cases in which to trace what the model considered, worked out and reported.",
+          "contributions": "I set the research question and constraints, proposed the observation tested in §4 and authorised every run. Claude directed the experiments and drafted the article. The readers and checkers came from the same model family. The full run records are private.",
+          "note": "answer-key"
+        }
+      ],
+      "repositoryLabel": "Repository"
+    }
+  ]
+}

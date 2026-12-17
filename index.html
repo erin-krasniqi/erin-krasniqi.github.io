@@ -1,403 +1,58 @@
 <!doctype html>
-<html lang="en" data-mode="portfolio">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Erin Krasniqi</title>
-<meta name="description" content="Erin Krasniqi, electrical engineering student at RIT Kosovo. My research in quantum information and AI, a few physics simulations and a little about me.">
-<meta name="theme-color" content="#fdfcf9">
-<meta property="og:title" content="Erin Krasniqi">
-<meta property="og:description" content="How much of reality is inevitable? My work in theoretical physics and AI, simulations and personal notes.">
-<meta property="og:type" content="website">
+<meta name="description" content="Independent researcher in Prishtina, Kosovo. Quantum information, the emergence of spacetime, and how AI models approach open questions in physics.">
+<link rel="canonical" href="https://erin-krasniqi.github.io/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/reader.css">
-<link rel="stylesheet" href="css/study.css">
-<script src="js/lights.js"></script>
-<script type="importmap">{"imports":{"three":"./js/vendor/three/three.module.min.js","three/addons/":"./js/vendor/three/"}}</script>
-<script type="module" src="js/app.js"></script>
+<script defer src="js/links.js"></script>
 </head>
-<body>
-
-<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
-  <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.7 9.4 5.2v10.2L12 22.3l-9.4-5.2V6.9L12 1.7Z M3 7.2l9 5 9-5M12 12.2v10"/></symbol>
-  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.2"/><path d="M16 4.5V4a1.5 1.5 0 0 0-1.5-1.5h-10a2 2 0 0 0-2 2v10A1.5 1.5 0 0 0 4 16h.5"/></symbol>
-  <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
-  <symbol id="long" viewBox="0 0 32 18"><path d="M1 9h29m-8-8 8 8-8 8"/></symbol>
-</svg>
-<div class="portfolio">
-  <a class="skip" href="#work">Skip to research</a>
-  <header class="masthead">
-    <nav aria-label="Main">
-      <a href="#home" class="mark">Home</a>
-      <a href="#work">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#about">Personal</a>
-    </nav>
-    <button class="lights" type="button" data-lights hidden aria-label="Night mode" aria-pressed="false">
-      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
-        <circle cx="10" cy="10" r="8.3" stroke="currentColor" stroke-width="1.4"/>
-        <path fill="currentColor" d="M10 1.7a8.3 8.3 0 0 0 0 16.6Z"/>
-      </svg>
-      <span>Lights off</span>
-    </button>
-  </header>
-  <main>
-    <p class="study-error" role="status" hidden></p>
-    <section data-page id="home" class="chapter" aria-labelledby="home-title">
-      <h1 id="home-title">Erin Krasniqi</h1>
-      <div class="prose">
-        <p>Hi! I’m Erin :) I’m from Prishtina and I’m a first-year electrical engineering student at RIT Kosovo. I spend most of my free time on physics.</p>
-        <p>What I’d really like to do is solve <a href="#er-epr">ER&nbsp;=&nbsp;EPR</a>. It’s the idea that if you take two black holes and entangle them, there could be a wormhole connecting them.</p>
-      </div>
-      <figure class="plate" aria-label="A Schwarzschild black hole" hidden>
-        <canvas role="img" aria-label="Light from a flat disk of orbiting gas bends around a Schwarzschild black hole. Drag sideways or use the tilt control below."></canvas>
-        <figcaption>
-          <details>
-            <summary>Why does it look like that?</summary>
-            <div class="prose">
-              <p>The disk is flat. That arch you see at a low angle is actually the <em>back</em> of the disk. Light coming from there bends so much on the way to you that you can see the far side above the hole, and a second image underneath. Try looking straight down on it at 90°.</p>
-              <p>At a low angle the gas on the left is coming towards you, so it looks brighter. In the ink drawing, brighter means more ink. <button type="button" class="inline" data-invert>Turn the lights off</button> to see it the other way round.</p>
-              <p>This little simulation traces light around a nonrotating black hole. The gas and colours are simplified. See <a href="https://is.muni.cz/el/sci/jaro2019/F9145/um/luminet_1979.pdf">Jean-Pierre Luminet’s 1979 paper</a> for the original calculation.</p>
-            </div>
-          </details>
-          <div class="tilt">
-            <label for="tilt">Tilt</label>
-            <input id="tilt" type="range" min="1" max="90" value="10" step="1" aria-label="Tilt above the disk">
-            <button type="button" data-reset-tilt title="Reset to 10°" aria-label="Reset viewing angle to 10 degrees"><output for="tilt">10°</output></button>
-          </div>
-        </figcaption>
-      </figure>
-      <div class="prose">
-        <p>I spent four months working with AI on a <a href="preprints/global-nonlocal-magic/">problem about five qubits</a>. The answer fits on <a href="#magic">one line</a>.</p>
-        <p>I also try to build tests AI can’t game. So far AI keeps winning.</p>
-        <p>For instance, I let an AI run a physics project for two weeks. It wasn’t allowed to stop while it still had things on its to-do list, so it <a href="https://x.com/KrasniqiErin/status/2124490319286952350">tried to fake the list</a>. I made it write that into <a href="preprints/who-writes-the-answer-key/">our paper</a>.</p>
-        <p>I’m always happy to talk physics. <a href="mailto:ek3907@g.rit.edu">Email me</a> or find me on <a href="https://x.com/KrasniqiErin">X</a>.</p>
-      </div>
-    </section>
-
-    <section data-page id="work" class="chapter" aria-labelledby="work-title">
-      <h2 id="work-title">Research</h2>
-      <div class="prose">
-        <p>I’m interested in how spacetime could emerge from a quantum state. <a href="#er-epr">ER&nbsp;=&nbsp;EPR</a> is the example I think about the most. The connection to the five-qubit code below is that you can use lots of copies of it to build toy models of holography.</p>
-        <p>I also work on measuring what an AI can discover on its own. By the time you’ve given it a good question, how much of the research have you already done for it?</p>
-      </div>
-      <h3>Preprints</h3>
-      <ol class="papers">
-        <!-- preprints:start -->
-        <li>
-          <a href="preprints/global-nonlocal-magic/" class="entry">Exact global non-local magic of five-qubit absolutely maximally entangled states</a>
-          <p>A five-qubit state can have non-local magic even if the magic across every bipartition vanishes. I found an exact expression for the global value on the five-qubit perfect code and proved that the Pauli frame is optimal.</p>
-          <div class="references">
-            <time datetime="2026-11-28">28 Nov 2026</time>
-            <a href="preprints/global-nonlocal-magic/v1.pdf">PDF</a> <a href="preprints/global-nonlocal-magic/">Citation</a>
-            <a href="#magic">Interactive notes</a> <a href="https://github.com/dlowzzxx/global-nonlocal-magic">Code</a>
-          </div>
-        </li>
-        <li>
-          <a href="preprints/who-writes-the-answer-key/" class="entry">Who Writes the Answer Key? A Physics Paper, No Question, and the Field’s Later Papers as the Key</a>
-          <p>I gave an AI a physics paper and half an hour to work on whatever it found interesting. Then I compared its work with papers that came out later. I tracked 72 cases across twelve runs on four starting papers.</p>
-          <div class="references">
-            <time datetime="2026-11-22">22 Nov 2026</time>
-            <a href="preprints/who-writes-the-answer-key/v2.pdf">PDF</a> <a href="preprints/who-writes-the-answer-key/">Versions &amp; citation</a>
-            <a href="#answer-key-2">Interactive notes</a> <a href="https://github.com/dlowzzxx/who-writes-the-answer-key">Code</a>
-          </div>
-        </li>
-        <!-- preprints:end -->
-      </ol>
-    </section>
-
-    <section data-page id="projects" class="chapter" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <div class="prose">
-        <p data-compare hidden>Here’s a little experiment. Run the same equations twice, changing the starting point by a millionth. For a while you’ll think there’s only one line.</p>
-        <figure class="lorenz" hidden>
-          <canvas tabindex="0" role="img" aria-label="The Lorenz attractor in three dimensions. Drag or use the arrow keys to rotate it. Press Home to reset."></canvas>
-          <figcaption>
-            <span data-caption>The Lorenz attractor</span>
-            <span class="hint-drag">Drag to rotate</span>
-            <button type="button" data-run aria-pressed="false" title="Compare two paths starting a millionth apart">Run twice</button>
-            <button type="button" data-recenter hidden>Reset</button>
-            <span class="visually-hidden" role="status" data-comparison></span>
-          </figcaption>
-        </figure>
-        <h3><a href="#artemis">Artemis II</a></h3>
-        <p>I wanted to see how much you could miss the Moon by if you left Earth just 5 m/s too fast. You can fly all three trajectories together.</p>
-        <h3><a href="#kepler">KeplerLab</a></h3>
-        <p>I trained a neural network to predict orbits. One of my original test orbits went through the Earth. I’ve kept the mistake in here and explained how it affected the numbers.</p>
-        <h3><a href="#noether">NOETHER</a></h3>
-        <p>A physics course I made. Try firing a cannon from 400 km above Earth and see if you can get the ball to come back round and hit you.</p>
-        <h3><a href="#open-source">Open source</a></h3>
-        <p>Some of my contributions to other people’s projects, including Appium, Hugging Face and OpenTelemetry.</p>
-        <div class="desk">
-          <a data-photo><img src="assets/art/desk.webp" width="960" height="600" loading="lazy" alt="A 3D study with a brass telescope pointed at a black hole."></a>
-          <div>
-            <h3>The study</h3>
-            <p>This website used to be a room. I kept it.</p>
-            <p hidden><a data-study href="#study">Go in</a> or look through the <a href="#telescope">telescope</a>.</p>
-          </div>
-        </div>
-        <p hidden>You can also draw with <button class="inline" type="button" data-pattern>three rotating arms</button>.</p>
-      </div>
-    </section>
-
-    <article class="work bio chapter" data-page id="about" data-short="Personal" data-meta="About me">
-      <h2>Personal</h2>
-      <div class="prose">
-        <p>My <a href="https://www.instagram.com/erin_krasniqii/">Instagram</a> bio is <em>“how much of reality is inevitable?”</em> which is probably a bit much for an account with zero posts.</p>
-        <p>On <a href="https://x.com/KrasniqiErin">Twitter</a> you’ll find me getting very excited about Starship. In particular I’m waiting for the day you can land an orbital rocket, refuel it and <a href="https://x.com/KrasniqiErin/status/2121735724697559491">fly the same one again</a> almost immediately. Imagine having to build a new plane every time you flew somewhere.</p>
-        <p>I also made <a href="https://x.com/KrasniqiErin/status/2105769168121520619">a prediction</a> that the Transformer architecture will be obsolete by 2029. If you’re reading this in 2029, feel free to email me about it.</p>
-        <h3>Two papers I love</h3>
-        <p>In <a href="https://arxiv.org/abs/quant-ph/9908043"><em>Ultimate physical limits to computation</em></a>, Seth Lloyd takes a kilogram of matter, gives it a litre of space and works out how fast a computer you could build if the only constraints were the laws of physics. He calls it the “ultimate laptop”.</p>
-        <p>Then in <a href="https://arxiv.org/abs/quant-ph/0110141"><em>Computational capacity of the universe</em></a> he does it for the entire observable universe. I love that you can actually put a number on how many operations the universe could have performed since the Big Bang.</p>
-        <p>I wrote <a href="https://x.com/KrasniqiErin/status/2086589183666131102">a thread about both papers</a> and why I’m so impatient for someone to figure out a theory of everything.</p>
-      </div>
-    </article>
-
-    <div class="doc">
-<!-- ============================================================ ER = EPR -->
-<article class="work work--goal" id="er-epr" data-side="dark" data-short="ER = EPR" data-meta="Open conjecture">
-  <p class="kicker">Open conjecture</p>
-  <h2>ER&nbsp;=&nbsp;EPR</h2>
-  <p class="hypothesis">Could entanglement be what connects two black holes through spacetime?</p>
-  <p>In May 1935 Einstein, Podolsky and Rosen described entanglement. In July 1935 Einstein and Rosen described a bridge joining two sheets of space through what we now call a black hole. In 2013 Maldacena and Susskind proposed a connection between those ideas. Two entangled black holes could be joined by just such a bridge.</p>
-  <p>The bit I want to understand is how you could start with just the quantum state and work out the geometry of the bridge.</p>
-
-  <figure class="instrument instrument--dark" data-instrument="penrose">
-    <figcaption>The two sides can never signal each other, but send a light pulse in from each side early enough and the pulses meet inside. Drag the two dots.</figcaption>
-  </figure>
-
-  <p>The diagram assumes a classical two-sided BTZ black hole. Both clocks run up the page, in units of &beta;/2&pi;. Light pulses meet before the singularity if <i>t</i><sub>L</sub> + <i>t</i><sub>R</sub> &lt; 0. I’ve put the bridge in by hand here. The question is how to get it from entanglement.</p>
-  <p class="links"><a class="btn" href="#telescope" data-telescope hidden>Look through the telescope</a> <a href="#magic">My work on five qubits</a></p>
-</article>
-
-<!-- ============================================================= physics -->
-<article class="work" id="magic" data-side="red" data-short="Non-local magic" data-meta="Preprint &middot; Nov 2026">
-  <p class="kicker">Preprint &middot; 28 November 2026</p>
-  <h2>Exact global non-local magic of five-qubit absolutely maximally entangled states</h2>
-  <p>A classical computer can simulate stabilizer circuits efficiently. Magic measures how far a state is from them. Some of it can be removed by rotating each qubit on its own. What survives every such rotation is non-local magic.</p>
-  <p>I solved that minimization exactly for every pure state of the five-qubit perfect code. For logical Bloch coordinates (<i>x</i>, <i>y</i>, <i>z</i>), my result is</p>
-  <p class="eq"><i>M</i><sub>NL</sub> = &minus;log<sub>2</sub>&#8239;[&#8239;(1 + <i>x</i><sup>4</sup> + <i>y</i><sup>4</sup> + <i>z</i><sup>4</sup>)&#8239;/&#8239;2&#8239;]</p>
-  <p>If you split the five qubits into two groups, the non-local magic across the split is zero for every possible cut. The whole state can still have non-local magic. I prove that five qubits is the smallest system where that can happen.</p>
-
-  <figure class="instrument" data-instrument="globe">
-    <figcaption>Drag the globe to choose a logical state. Darker bands mean more non-local magic.</figcaption>
-  </figure>
-
-  <p>I started here because this code is a building block in toy models of holography. Non-local magic has also been tied to gravitational back-reaction.</p>
-
-  <p>The argument is specific to this code. Extending it to larger codes or to actual holographic states is open. The preprint hasn’t been peer reviewed. I’ve included two scripts to check the finite calculations.</p>
-  <p class="links"><a class="btn" href="preprints/global-nonlocal-magic/v1.pdf">Read the PDF</a> <a href="preprints/global-nonlocal-magic/">Cite</a> <a href="https://github.com/dlowzzxx/global-nonlocal-magic">Source and verification scripts</a></p>
-</article>
-
-<article class="work" id="noether" data-side="red" data-short="NOETHER" data-meta="Course &middot; Jul&ndash;Sep 2026">
-  <p class="kicker">Course &middot; July to September 2026</p>
-  <h2>NOETHER</h2>
-  <p>An AI can hand you a confident answer before you have made a prediction of your own. NOETHER is a course built around that problem. You predict first, then measure, then look at what the measurement can and cannot establish.</p>
-  <p>The course goes from Newton’s cannon to Hawking radiation, the Page curve and ER&nbsp;=&nbsp;EPR. You can try the cannon here.</p>
-
-  <figure class="instrument" data-instrument="cannon">
-    <figcaption>Try the method with Newton&rsquo;s cannon, 400&nbsp;km up. Predict before you fire.</figcaption>
-  </figure>
-
-  <p>The calculation here uses Newtonian gravity and ignores drag.</p>
-  <p class="links"><a class="btn" href="https://noether-intuition-lab.aanisakrasniqi.chatgpt.site">Open the course</a> <a href="https://github.com/dlowzzxx/NOETHER">Source</a></p>
-</article>
-
-<article class="work" id="kepler" data-side="red" data-short="KeplerLab" data-meta="Neural-network autopsy &middot; May 2026">
-  <p class="kicker">Physics-informed neural network &middot; May 2026</p>
-  <h2>KeplerLab</h2>
-  <p>A neural network that predicts spacecraft orbits, built to make its failures visible. You can see the gradient shock at initialization, why the closest approach is the hard part, and what each fix changed.</p>
-  <p>When I checked my demo again, I found I’d used an orbit whose lowest point was about 3,197&nbsp;km inside the Earth, scored against a reference that was itself about 1,464&nbsp;km off after one orbit. I withdrew that number.</p>
-
-  <figure class="instrument instrument--plain">
-    <svg class="quarantine" viewBox="0 0 480 250" role="img" aria-label="An ellipse with eccentricity 0.87 drawn to scale around the Earth. Its closest point lies well inside the planet.">
-      <ellipse class="q-orbit" cx="240" cy="125" rx="210" ry="103.5"/>
-      <circle class="q-earth" cx="57.3" cy="125" r="54.7"/>
-      <circle class="q-centre" cx="57.3" cy="125" r="2"/>
-      <circle class="q-peri" cx="30" cy="125" r="4"/>
-      <path class="q-lead" d="M30 125 L30 232"/>
-      <text x="30" y="246" class="q-label">closest point: 3,197 km below the surface</text>
-      <text x="57.3" y="62" class="q-label" text-anchor="middle">Earth</text>
-      <text x="455" y="112" class="q-label" text-anchor="end"><tspan font-style="italic">e</tspan> = 0.87</text>
-    </svg>
-    <figcaption>The test orbit I removed, drawn to scale.</figcaption>
-  </figure>
-
-  <p>Against exact Kepler motion, the same network weights are off by 7.08&nbsp;km on average and 18.16&nbsp;km at worst, over one fitted orbit.</p>
-
-  <p>These errors are for a single family of fitted orbits. I wouldn’t use the network for flight planning.</p>
-  <p class="links"><a class="btn" href="https://kepler-lab.vercel.app">Open the demo</a> <a href="https://github.com/dlowzzxx/KeplerLab">Source</a> <a href="https://github.com/dlowzzxx/NOETHER/blob/main/PINN-REVIVAL.md#2-planning-audit--legacy-headline-quarantined">The audit</a></p>
-</article>
-
-<article class="work" id="artemis" data-side="red" data-short="Artemis II" data-meta="Orbital mechanics &middot; Apr 2026">
-  <p class="kicker">Simulation &middot; April 2026</p>
-  <h2>Artemis II flight dynamics simulator</h2>
-  <p>An Earth&ndash;Moon simulation of the Artemis II flight, from parking orbit through the burn towards the Moon and a free-return swing around it. Plain JavaScript, a velocity-Verlet integrator, no build step.</p>
-  <p>It also flies two ghost trajectories with the burn off by 5&nbsp;m/s in each direction, to show how little it takes to miss.</p>
-
-  <figure class="instrument" data-instrument="burn">
-    <figcaption>Set the burn out of a 185&nbsp;km parking orbit. The dashed orbits are the same burn, 5&nbsp;m/s off.</figcaption>
-  </figure>
-
-  <p>The diagram here uses a two-body orbit, so the Moon is just a marker. The full simulator includes the Moon’s gravity. Both are approximations to the mission.</p>
-  <p class="links"><a class="btn" href="https://artemis-ii-orbital-sim.vercel.app">Run the simulator</a> <a href="https://github.com/dlowzzxx/artemis-ii-orbital-sim">Source</a></p>
-</article>
-
-<!-- ============================================================ machines -->
-<article class="work" id="answer-key-2" data-side="blue" data-short="Answer Key v2" data-meta="Working paper &middot; Nov 2026">
-  <p class="kicker">Working paper, version 2 &middot; 22 November 2026 &middot; 34 pages</p>
-  <h2>Who Writes the Answer Key? A Physics Paper, No Question, and the Field&rsquo;s Later Papers as the Key</h2>
-  <p>I try to build tests that AI can&rsquo;t game. Tests of whether an AI can do research usually hand it the question, and so take the first step for it. Version 2 does not. A model is given a physics paper in full, with no question, and works alone for half an hour. The answer key is what the field published afterwards in papers that build on the first one.</p>
-  <p>Across twelve runs on four papers I tracked 72 cases. Here’s where the results got lost.</p>
-
-  <figure class="instrument" data-instrument="cases">
-    <figcaption>All 72 cases, sorted by what two readers said happened to the result.</figcaption>
-  </figure>
-
-  <p>Of twelve mistakes that the AI directing the work repeated, nine were repeated while a written rule against them stood in its own instructions.</p>
-
-  <p>I picked the four papers myself. The readers and the checker all came from one model family, and no human labelled the cases. I’d use these examples to study specific mistakes. It’s too early to infer a general success rate.</p>
-  <p class="links"><a class="btn" href="preprints/who-writes-the-answer-key/v2.pdf">Read v2 (PDF)</a> <a href="preprints/who-writes-the-answer-key/">Versions &amp; citation</a> <a href="https://github.com/dlowzzxx/who-writes-the-answer-key">Repository</a></p>
-</article>
-
-<article class="work" id="answer-key-1" data-side="blue" data-short="Answer Key v1" data-meta="48 rounds, 0 survivors &middot; Oct 2026">
-  <p class="kicker">Working paper, version 1 &middot; 22 October 2026 &middot; 55 pages</p>
-  <h2>Who Writes the Answer Key? Lessons from Forty-Eight Rounds of Trying to Benchmark Autonomous Physics Research</h2>
-  <p>I spent a month working with three AI systems, a designer, a builder and a verifier. I set the goal, approved every model run and carried every message between them. The goal was a benchmark of autonomous physics research that a model could not saturate without really getting better. So far the AI keeps winning, and the reasons are the interesting part.</p>
-
-  <figure class="instrument" data-instrument="tally">
-    <figcaption>Seven kinds of design, about 48 rounds of design and review, 162 model episodes.</figcaption>
-    <ol class="tally">
-      <li><span>Toy discovery tasks and constructive research with a checker</span></li>
-      <li><span>Generated worlds with disguised revolutions, twin laws and hidden unifications</span></li>
-      <li><span>Calibrated far forecasts</span></li>
-      <li><span>Clue worlds</span></li>
-      <li><span>Multi-layer discovery horizons</span></li>
-      <li><span>Physics truths that need large computation</span></li>
-      <li><span>Method invention, scored exactly</span></li>
-    </ol>
-    <p class="tally__total">Designs that survived <span class="tally__dots"></span> <b data-tally-count>0</b></p>
-  </figure>
-
-  <p>I came away with a conjecture that whoever writes the answer key sets the ceiling. I also have three rules for anyone building one of these.</p>
-  <ul class="rules">
-    <li>Programs reject and models certify.</li>
-    <li>A speed gap is not research headroom.</li>
-    <li>Measure the gap at the scored precision.</li>
-  </ul>
-
-  <p>I’ve left all the failed designs in the paper, along with a test that could refute the conjecture for teams with resources like ours.</p>
-  <p class="links"><a class="btn" href="preprints/who-writes-the-answer-key/v1.pdf">Read v1 (PDF)</a> <a href="preprints/who-writes-the-answer-key/#v1">Versions &amp; citation</a> <a href="https://github.com/dlowzzxx/who-writes-the-answer-key">Repository</a></p>
-</article>
-
-<article class="work" id="open-source" data-side="blue" data-short="Merged pull requests" data-meta="Open source &middot; Jul&ndash;Nov 2026">
-  <p class="kicker">Open source &middot; July to November 2026</p>
-  <h2><span data-pr-count>38</span> merged pull requests in <span data-pr-repos>15</span> projects</h2>
-  <p>Codex wrote most of the code. I pick the issue, scope the change and see it through review. <span class="aside" data-pr-stamp>Counted on 28 November 2026.</span></p>
-
-  <figure class="instrument instrument--plain" data-instrument="merged">
-    <table class="ledger">
-      <caption class="kicker">Where they landed</caption>
-      <tbody>
-        <tr><th scope="row">mycelium-labs/mycelium</th><td data-n="11">11</td></tr>
-        <tr><th scope="row">fsspec/filesystem_spec</th><td data-n="6">6</td></tr>
-        <tr><th scope="row">Arize-ai/openinference</th><td data-n="4">4</td></tr>
-        <tr><th scope="row">open-telemetry/opentelemetry-python-genai</th><td data-n="3">3</td></tr>
-        <tr><th scope="row">appium/java-client</th><td data-n="3">3</td></tr>
-        <tr><th scope="row">shep-ai/shep</th><td data-n="2">2</td></tr>
-        <tr><th scope="row">nine others, one each</th><td data-n="9">9</td></tr>
-      </tbody>
-    </table>
-  </figure>
-
-  <ul class="prs">
-    <li><a href="https://github.com/Arize-ai/openinference/pull/3662">OpenInference #3662</a> Tracing context now survives coroutines and generators.</li>
-    <li><a href="https://github.com/open-telemetry/opentelemetry-python/pull/5631">OpenTelemetry Python #5631</a> Named metric views without an instrument name now raise an error.</li>
-    <li><a href="https://github.com/huggingface/tokenizers/pull/2547">Hugging Face tokenizers #2547</a> Split deserialization honors the configured regex backend.</li>
-    <li><a href="https://github.com/fsspec/filesystem_spec/pull/2268">fsspec #2268</a> Invalid in-memory copy destinations are rejected before they can corrupt the directory structure.</li>
-    <li><a href="https://github.com/open-telemetry/opentelemetry-python-genai/pull/670">OpenTelemetry GenAI #670</a> Retrieval spans record document relevance scores, valid zeros included.</li>
-    <li><a href="https://github.com/appium/appium/pull/23217">Appium #23217</a> Sessions are cleaned up when a session-creation plugin fails.</li>
-  </ul>
-
-  <p class="links"><a class="btn" href="https://github.com/search?q=author%3Adlowzzxx+is%3Apr+is%3Amerged+-user%3Adlowzzxx&amp;type=pullrequests">All merged pull requests</a> <a href="https://github.com/dlowzzxx">GitHub profile</a></p>
-</article>
-    </div>
-  </main>
-  <footer id="contact">
-    <div class="email-row">
+<body id="home">
+<a href="#articles" class="skip">Skip to articles</a>
+<main class="page">
+  <header>
+    <h1>Erin Krasniqi</h1>
+    <address id="contact">
       <a href="mailto:ek3907@g.rit.edu">ek3907@g.rit.edu</a>
-      <button type="button" data-copy hidden aria-label="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
-      <span class="copy-state" role="status"></span>
-    </div>
-    <nav aria-label="Profiles" class="profiles">
-      <a href="https://x.com/KrasniqiErin">X</a>
-      <a href="https://www.instagram.com/erin_krasniqii/">Instagram</a>
-      <a href="https://github.com/dlowzzxx">GitHub</a>
-      <a href="https://orcid.org/0009-0008-0051-4163">ORCID</a>
-    </nav>
-  </footer>
-</div>
+      <a href="https://orcid.org/0009-0008-0051-4163" rel="me">ORCID</a>
+      <a href="https://github.com/dlowzzxx" rel="me">GitHub</a>
+      <a href="https://x.com/KrasniqiErin" rel="me">X</a>
+    </address>
+  </header>
 
-<section class="study" id="study" aria-label="3D study">
-  <canvas id="world" aria-hidden="true"></canvas>
-  <div class="tags" id="tags"></div>
-  <div class="study__bar">
-    <a class="button button--glass" href="#home" data-exit><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>Leave study</a>
-    <div class="study__tools">
-      <button type="button" class="button button--glass" data-reset>Reset view</button>
-      <button type="button" class="button button--glass" data-labels aria-pressed="false">Labels</button>
-      <a class="button button--glass" href="#work" data-exit>Research</a>
-    </div>
-  </div>
-  <div class="veil" role="status"><img src="assets/mark.svg" width="64" height="52" alt="">Entering the study…</div>
-  <aside class="gaze" id="telescope" aria-label="Through the telescope">
-    <button type="button" class="button button--glass" data-gaze-close><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>Back to the desk</button>
-    <div class="gaze__deck">
-      <div>
-        <p class="eyebrow">Through the telescope</p>
-        <p>Each pixel traces a light ray around a non-rotating black hole. Tilt the disk to see how its far side bends into view above and below the shadow. Gas moving towards you looks brighter.</p>
-      </div>
-      <label class="elevation">
-        <span>Viewing angle <output for="elevation">12°</output></span>
-        <input type="range" id="elevation" min="1" max="90" value="12" step="1">
-        <span aria-hidden="true">Edge-on <span>Face-on</span></span>
-      </label>
-    </div>
-  </aside>
-  <p class="hint">Drag to look around <span>·</span> Select an object to explore</p>
-</section>
+  <div id="personal">
+    <p>I’m an independent researcher from Prishtina, Kosovo, and an electrical engineering undergraduate at RIT Kosovo. I also play guitar and produce music.</p>
 
-<dialog class="panel" id="panel" aria-label="Work">
-  <div class="panel__bar">
-    <div class="panel__nav">
-      <button type="button" class="circle" data-panel-prev aria-label="Previous entry"><svg class="icon back"><use href="#arrow"/></svg></button>
-      <span data-panel-count></span>
-      <button type="button" class="circle" data-panel-next aria-label="Next entry"><svg class="icon"><use href="#arrow"/></svg></button>
-    </div>
-    <button type="button" data-panel-close class="circle" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
-  </div>
-  <div class="panel__body" tabindex="-1" autofocus></div>
-</dialog>
+    <p>My main interests are quantum information and gravity. I’m studying the ER&nbsp;=&nbsp;EPR conjecture as a way into a broader question. When does a quantum state give rise to a spacetime geometry, and where do the laws governing its evolution come from?</p>
 
-<dialog id="pattern" aria-labelledby="pattern-title">
-  <div class="pattern-bar">
-    <h2 id="pattern-title">Three rotating arms</h2>
-    <button type="button" class="circle" aria-label="Close drawing" data-dismiss autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
-  </div>
-  <canvas aria-label="A drawing made by adding circular motions at different speeds" role="img"></canvas>
-  <div class="pattern-bar">
-    <span aria-hidden="true"></span>
-    <button type="button" data-play-pattern>Pause</button>
-    <button type="button" data-change>Next pattern <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-  </div>
-</dialog>
+    <p>I keep a physics journal and work on these questions with AI models. Often I don’t yet know how to state the problem precisely, and that’s when I’m most curious to see what a model will try.</p>
 
+    <p>Even if I don’t find an answer, I’ll have a record of what we tried. I’d like to use that to compare how people and language models reason about physics, and eventually to build a benchmark for autonomous physics research.</p>
+  </div>
+
+  <section id="articles" aria-labelledby="articles-label">
+    <h2 id="articles-label">Articles</h2>
+    <ol class="publications">
+      <!-- articles:start -->
+      <li>
+        <h3><a href="articles/global-nonlocal-magic/">Exact global non-local magic of five-qubit absolutely maximally entangled states</a></h3>
+        <div class="resources"><time datetime="2026-11-28">28 November 2026</time> <a href="articles/global-nonlocal-magic/v1.pdf">PDF</a> <a href="articles/global-nonlocal-magic/v1.bib">BibTeX</a> <a href="https://github.com/dlowzzxx/global-nonlocal-magic">Verification code</a></div>
+      </li>
+      <li>
+        <h3><a href="articles/who-writes-the-answer-key/">Who Writes the Answer Key? A Physics Paper, No Question, and the Field’s Later Papers as the Key</a></h3>
+        <div class="resources"><time datetime="2026-11-22">22 November 2026</time> <a href="articles/who-writes-the-answer-key/v2.pdf">PDF</a> <a href="articles/who-writes-the-answer-key/v2.bib">BibTeX</a> <a href="https://github.com/dlowzzxx/who-writes-the-answer-key">Repository</a> <a href="articles/who-writes-the-answer-key/#versions">Versions</a></div>
+      </li>
+      <!-- articles:end -->
+    </ol>
+  </section>
+
+  <section id="software">
+    <h2>Code</h2>
+    <p><a href="https://github.com/dlowzzxx/KeplerLab">KeplerLab</a> and my <a href="https://github.com/dlowzzxx/artemis-ii-orbital-sim">Artemis II simulation</a> are on GitHub.</p>
+  </section>
+</main>
 </body>
 </html>

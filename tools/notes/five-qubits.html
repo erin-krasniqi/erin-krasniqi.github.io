@@ -1,0 +1,12 @@
+<h2>Two states with the same reduced spectra</h2>
+<p>Take the logical state |0⟩ of the five-qubit code and a second logical state with Bloch coordinates (1, 1, 1)/√3. Pick any subset of the physical qubits and compare the spectra of its reduced states. The spectra agree. In fact, for each of the 15 ways of dividing the five qubits into two groups, the bipartite non-local magic is zero for both states.</p>
+<p>Now allow a separate change of basis on each qubit. For a pure logical state with Bloch coordinates (<i>x</i>, <i>y</i>, <i>z</i>), the minimum is</p>
+<p class="equation"><i>M</i><sub>NL</sub> = −log<sub>2</sub> [(1 + <i>x</i><sup>4</sup> + <i>y</i><sup>4</sup> + <i>z</i><sup>4</sup>) / 2].</p>
+<figure class="map">
+  <img src="../../assets/five-qubits.svg" width="360" height="322" alt="Contour lines of global non-local magic on the logical Bloch sphere. The three visible axis states are minima and the four red points are maxima.">
+  <figcaption>The two examples are a dark point on an axis and a red point between the axes. Their global values are 0 and log<sub>2</sub>(3/2) respectively.</figcaption>
+</figure>
+<p>The difference comes from which changes of basis are allowed. For a cut of two qubits against three, the three on one side can undergo any joint unitary. For the global minimum those three qubits can only be rotated individually.</p>
+<h2>What has to be proved</h2>
+<p>Evaluating the entropy in the code’s Pauli basis gives the expression above. The difficulty is ruling out every other local basis. The proof bounds the possible gain in the fourth moment of the five-body correlations by the loss in the four-body stabilizer terms.</p>
+<p>The repository contains two checks. <a href="https://github.com/dlowzzxx/global-nonlocal-magic/blob/main/verify.py"><code>verify.py</code></a> enumerates Pauli strings and certifies their support structure. <a href="https://github.com/dlowzzxx/global-nonlocal-magic/blob/main/statevector_check.py"><code>statevector_check.py</code></a> works directly with the amplitudes of sampled codewords. The proof of optimality is in the <a href="v1.pdf">article</a>.</p>
