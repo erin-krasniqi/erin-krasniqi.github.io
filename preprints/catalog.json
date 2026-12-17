@@ -1,0 +1,51 @@
+{
+  "baseURL": "https://erin-krasniqi.github.io/",
+  "papers": [
+    {
+      "slug": "global-nonlocal-magic",
+      "authors": [
+        "Erin Krasniqi"
+      ],
+      "code": "https://github.com/dlowzzxx/global-nonlocal-magic",
+      "versions": [
+        {
+          "date": "2026-11-28",
+          "title": "Exact global non-local magic of five-qubit absolutely maximally entangled states",
+          "summary": "A five-qubit state can have non-local magic even if the magic across every bipartition vanishes. I found an exact expression for the global value on the five-qubit perfect code and proved that the Pauli frame is optimal.",
+          "pages": 11,
+          "doi": "10.5281/zenodo.24636689",
+          "demo": "magic",
+          "thread": "https://x.com/KrasniqiErin/status/2127080059559403550"
+        }
+      ]
+    },
+    {
+      "slug": "who-writes-the-answer-key",
+      "authors": [
+        "Erin Krasniqi"
+      ],
+      "kind": "Working paper",
+      "code": "https://github.com/dlowzzxx/who-writes-the-answer-key",
+      "versions": [
+        {
+          "date": "2026-10-22",
+          "title": "Who Writes the Answer Key? Lessons from Forty-Eight Rounds of Trying to Benchmark Autonomous Physics Research",
+          "summary": "I spent a month trying to design a test for AI research. After 48 rounds I had a paper about why I’d thrown out every version of the test.",
+          "pages": 55,
+          "doi": "10.5281/zenodo.23579090",
+          "demo": "answer-key-1",
+          "thread": "https://x.com/KrasniqiErin/status/2113397558756143491"
+        },
+        {
+          "date": "2026-11-22",
+          "title": "Who Writes the Answer Key? A Physics Paper, No Question, and the Field’s Later Papers as the Key",
+          "summary": "I gave an AI a physics paper and half an hour to work on whatever it found interesting. Then I compared its work with papers that came out later. I tracked 72 cases across twelve runs on four starting papers.",
+          "pages": 34,
+          "doi": "10.5281/zenodo.24440810",
+          "demo": "answer-key-2",
+          "thread": "https://x.com/KrasniqiErin/status/2124490319286952350"
+        }
+      ]
+    }
+  ]
+}

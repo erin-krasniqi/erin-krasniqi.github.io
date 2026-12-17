@@ -139,7 +139,7 @@ export function createSky({ hole, radius, axis }) {
       uCam: { value: new THREE.Vector3() },
       uHole: { value: hole.clone() },
       uRs: { value: radius },
-      uAxis: { value: n },
+      uAxis: { value: n.clone() },
       uE1: { value: e1 },
       uE2: { value: e2 },
       uTime: { value: 0 },
@@ -150,6 +150,21 @@ export function createSky({ hole, radius, axis }) {
   mesh.frustumCulled = false;
   return {
     mesh,
+    // Angle above the disk, measured from the telescope. Keep the apparent
+    // position angle of the disk fixed as its normal rotates toward the eye.
+    tilt(eye, degrees) {
+      const axis = material.uniforms.uAxis.value;
+      if (degrees == null) {
+        axis.copy(n);
+      } else {
+        const view = eye.clone().sub(hole).normalize();
+        const angle = THREE.MathUtils.degToRad(degrees);
+        axis.copy(n).addScaledVector(view, -n.dot(view)).normalize();
+        axis.multiplyScalar(Math.cos(angle)).addScaledVector(view, Math.sin(angle));
+      }
+      e1.set(1, 0, 0).cross(axis).normalize();
+      e2.crossVectors(axis, e1).normalize();
+    },
     update(camera, time) {
       mesh.position.copy(camera.position);
       material.uniforms.uCam.value.copy(camera.position);

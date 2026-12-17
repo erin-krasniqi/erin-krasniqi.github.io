@@ -22,7 +22,8 @@ const add = (parent, html) => {
 
 function globe(root) {
   const MMAX = Math.log2(1.5), BANDS = 6, CSS = 300;
-  const paper = rgb(cssVar(root, '--paper')), ink = rgb(cssVar(root, '--accent')), dark = rgb(cssVar(root, '--ink'));
+  // The sphere uses a consistent dark-means-more scale on both themes.
+  const paper = rgb('#fdfcf9'), ink = rgb('#9e3218'), dark = rgb('#1c1b18');
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const N = Math.round(CSS * dpr);
 
@@ -135,14 +136,14 @@ function globe(root) {
     sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sctx.clearRect(0, 0, W, H);
     sctx.font = '11px "Courier Prime", "Courier New", monospace';
-    sctx.fillStyle = `rgb(${dark})`;
+    sctx.fillStyle = cssVar(root, '--ink');
     sctx.textBaseline = 'alphabetic';
     sctx.fillText('WHOLE STATE', L, 11);
     sctx.fillText('EVERY TWO-PART CUT', L, H - 3);
-    sctx.strokeStyle = cssVar(root, '--other');
+    sctx.strokeStyle = cssVar(root, '--ink');
     sctx.lineWidth = 2.4;
     sctx.beginPath(); sctx.moveTo(L, base); sctx.lineTo(Rr, base); sctx.stroke();
-    sctx.strokeStyle = `rgb(${ink})`;
+    sctx.strokeStyle = cssVar(root, '--accent');
     sctx.lineWidth = 2;
     sctx.beginPath();
     for (let i = 0; i <= 120; i++) {
@@ -152,7 +153,7 @@ function globe(root) {
     sctx.stroke();
     if (phi !== null) {
       const x = L + (phi / Math.PI) * (Rr - L);
-      sctx.fillStyle = `rgb(${dark})`;
+      sctx.fillStyle = cssVar(root, '--ink');
       sctx.beginPath(); sctx.arc(x, yOf(curve(phi)), 4, 0, 2 * Math.PI); sctx.fill();
       sctx.beginPath(); sctx.arc(x, base, 4, 0, 2 * Math.PI); sctx.fill();
     }
@@ -218,6 +219,7 @@ function globe(root) {
     });
   });
 
+  document.addEventListener('lights', drawStrip);
   draw();
 }
 
@@ -384,7 +386,13 @@ function cannon(root) {
   const canvas = wrap.querySelector('canvas'), ctx = canvas.getContext('2d');
   const input = wrap.querySelector('input[type=range]'), fire = wrap.querySelector('[data-fire]');
   const out = wrap.querySelector('.readout');
-  const accent = cssVar(root, '--accent'), ink = cssVar(root, '--ink');
+  let accent = cssVar(root, '--accent'), ink = cssVar(root, '--ink');
+  let lastShot;
+  document.addEventListener('lights', () => {
+    accent = cssVar(root, '--accent');
+    ink = cssVar(root, '--ink');
+    paint(...lastShot);
+  });
   const words = { falls: 'hit the ground', orbits: 'stay in orbit', escapes: 'never come back' };
   let run = 0;
 
@@ -405,12 +413,14 @@ function cannon(root) {
       if (i % 4 === 0) pts.push([x, y]);
       if (Math.hypot(x, y) <= RE) { end = 'falls'; pts.push([x, y]); break; }
       if (swept >= 2 * Math.PI) { pts.push([x, y]); break; }
-      if (Math.hypot(x, y) > 60 * RE) { end = 'escapes'; break; }
+      // A large, bound ellipse can also reach 60 Earth radii.
+      if (v*v >= 2*MU/R0 && Math.hypot(x, y) > 60 * RE) { end = 'escapes'; break; }
     }
     return { pts, end, swept };
   }
 
   function paint(pts, upTo, scale) {
+    lastShot = [pts, upTo, scale];
     const c = CSS / 2, cy = CSS * 0.56;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, CSS, CSS);
@@ -541,6 +551,7 @@ function merged(root) {
       const rows = [...by].sort((a, b) => b[1] - a[1]);
       const big = rows.filter((r) => r[1] > 1), ones = rows.length - big.length;
       const numerals = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+      root.style.setProperty('--max', Math.max(ones, rows[0]?.[1] || 1));
       const body = big.map(([n, c]) => `<tr><th scope="row">${n}</th><td style="--n:${c}">${c}</td></tr>`).join('') +
         (ones ? `<tr><th scope="row">${(numerals[ones] || ones).toString().toLowerCase()} others, one each</th><td style="--n:${ones}">${ones}</td></tr>` : '');
       root.querySelector('tbody').innerHTML = body;

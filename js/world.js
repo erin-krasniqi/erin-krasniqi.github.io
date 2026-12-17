@@ -34,7 +34,7 @@ export async function createWorld(canvas, hooks = {}) {
   renderer.setPixelRatio(ratio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -48,7 +48,7 @@ export async function createWorld(canvas, hooks = {}) {
   const TARGET = new THREE.Vector3(0, 1.75, -0.6);
   const HOLE = new THREE.Vector3(12, -0.9, -175);
 
-  const sky = createSky({ hole: HOLE, radius: 5.2, axis: new THREE.Vector3(0.1, 1, 0.2) });
+  const sky = createSky({ hole: HOLE, radius: 5.2, axis: new THREE.Vector3(-0.21, 1, 0.14) });
   scene.add(sky.mesh);
 
   const place = buildPlace();
@@ -66,7 +66,7 @@ export async function createWorld(canvas, hooks = {}) {
   disk.shadow.bias = -0.0005; disk.shadow.normalBias = 0.03;
   scene.add(disk, disk.target);
 
-  const lamp = new THREE.SpotLight(0xffd4a0, 70, 11, 0.95, 0.75, 1.6);
+  const lamp = new THREE.SpotLight(0xffd4a0, 46, 11, 0.95, 0.75, 1.6);
   lamp.position.copy(place.bulbAt);
   lamp.target.position.set(-0.5, 1.57, -0.4);
   lamp.castShadow = true;
@@ -116,7 +116,7 @@ export async function createWorld(canvas, hooks = {}) {
   let lampOn = true;
   function toggleLamp() {
     lampOn = !lampOn;
-    lamp.intensity = lampOn ? 70 : 0;
+    lamp.intensity = lampOn ? 46 : 0;
     warm.intensity = lampOn ? 9 : 1.5;
     place.bulb.material.emissiveIntensity = lampOn ? 5 : 0.1;
   }
@@ -124,7 +124,7 @@ export async function createWorld(canvas, hooks = {}) {
   /* ---------------------------------------------------------------- camera */
 
   // Two framings: the whole island on a wide screen, the desk and the board on a tall one.
-  const HOMES = { wide: { az: 0.05, el: 0.2, dist: 11.4, dx: 0 }, tall: { az: 0.04, el: 0.27, dist: 9.0, dx: -0.55 } };
+  const HOMES = { wide: { az: 0.04, el: 0.18, dist: 12.5, dx: 0 }, tall: { az: 0.04, el: 0.24, dist: 10.3, dx: -0.55 } };
   const orbit = { ...HOMES.wide };
   let shape = null;
   const now = { pos: new THREE.Vector3(), look: TARGET.clone() };
@@ -135,12 +135,20 @@ export async function createWorld(canvas, hooks = {}) {
   // Through the telescope: stand clear of the room and look straight at the hole.
   const GAZE_FROM = new THREE.Vector3(2.5, 6.5, -4.5);
   const GAZE_AT = HOLE.clone().sub(GAZE_FROM).normalize().multiplyScalar(14).add(GAZE_FROM);
-  let gazing = false, baseFov = FOV, fovNow = FOV;
-  const gazeFov = () => clamp((2 * Math.atan(Math.tan((21 * Math.PI) / 180) / camera.aspect) * 180) / Math.PI, 12, baseFov);
+  let gazing = false, elevation = 12, baseFov = FOV, fovNow = FOV;
+  function gazeFov() {
+    const height = 0.20 + 0.14 * Math.sin(THREE.MathUtils.degToRad(elevation));
+    return 2 * THREE.MathUtils.radToDeg(Math.atan(Math.max(0.38 / camera.aspect, height / (1 - insetGoal.y / size.h))));
+  }
+  function fitTelescope() {
+    insetGoal.y = gazing ? Math.min(size.h * .46, hooks.deckHeight()) : 0;
+    sky.tilt(GAZE_FROM, gazing ? elevation : null);
+  }
 
   function homePose(out, t) {
     const sway = reduceMotion ? 0 : Math.sin(t * 0.11) * 0.035;
-    const az = orbit.az + sway - pointer.x * 0.035, el = clamp(orbit.el + pointer.y * 0.02, 0.03, 0.6);
+    const az = orbit.az + sway - (reduceMotion ? 0 : pointer.x * 0.035);
+    const el = clamp(orbit.el + (reduceMotion ? 0 : pointer.y * 0.02), 0.03, 0.6);
     const ce = Math.cos(el);
     out.look.copy(TARGET); out.look.x += orbit.dx;
     out.pos.set(out.look.x + orbit.dist * Math.sin(az) * ce, TARGET.y + orbit.dist * Math.sin(el), TARGET.z + orbit.dist * Math.cos(az) * ce);
@@ -163,6 +171,7 @@ export async function createWorld(canvas, hooks = {}) {
     renderer.setSize(size.w, size.h, false);
     const aspect = size.w / size.h;
     camera.aspect = aspect;
+    if (gazing) fitTelescope();
     const s = aspect < 0.8 ? 'tall' : 'wide';
     if (s !== shape) { shape = s; Object.assign(orbit, HOMES[s]); }
     // Keep the whole study in frame on tall screens.
@@ -202,6 +211,7 @@ export async function createWorld(canvas, hooks = {}) {
     setHover(null);
     canvas.style.cursor = on ? 'zoom-out' : 'grab';
     hooks.onGaze?.(on);
+    fitTelescope();
   }
   function act(id) {
     if (id === 'lamp') toggleLamp();
@@ -278,23 +288,25 @@ export async function createWorld(canvas, hooks = {}) {
     else homePose(goal, t);
     const fovGoal = gazing ? gazeFov() : baseFov;
     if (Math.abs(fovGoal - fovNow) > 0.01) {
-      fovNow += (fovGoal - fovNow) * (1 - Math.exp(-dt * 2.6));
+      fovNow += (fovGoal - fovNow) * (reduceMotion ? 1 : 1 - Math.exp(-dt * 2.6));
       camera.fov = fovNow;
       camera.updateProjectionMatrix();
     }
-    const k = settled ? 1 - Math.exp(-dt * 3.6) : 1;
+    const k = settled && !reduceMotion ? 1 - Math.exp(-dt * 3.6) : 1;
     settled = true;
     now.pos.lerp(goal.pos, k); now.look.lerp(goal.look, k);
     camera.position.copy(now.pos);
     camera.lookAt(now.look);
     if (Math.abs(insetGoal.x - inset.x) + Math.abs(insetGoal.y - inset.y) > 0.5) {
-      const ease = 1 - Math.exp(-dt * 5);
+      const ease = reduceMotion ? 1 : 1 - Math.exp(-dt * 5);
       inset.x += (insetGoal.x - inset.x) * ease; inset.y += (insetGoal.y - inset.y) * ease;
       applyInset();
     }
 
-    for (const fn of ticking) fn(t, dt);
-    drift.tick(t, dt);
+    if (!reduceMotion) {
+      for (const fn of ticking) fn(t, dt);
+      drift.tick(t, dt);
+    }
     // Nothing should float across the eyepiece.
     drift.group.visible = !(gazing && now.pos.distanceTo(GAZE_FROM) < 3);
     for (const [id, it] of items) {
@@ -339,6 +351,7 @@ export async function createWorld(canvas, hooks = {}) {
     ids: [...items.keys()].filter((id) => !items.get(id).extra),
     act,
     gaze: setGaze,
+    tilt(degrees) { elevation = degrees; if (gazing) fitTelescope(); },
     // `covered` is how much of the view the open sheet hides, in pixels from the right and from the bottom.
     focus(id, covered = {}) {
       if (!items.has(id) || items.get(id).extra) return;

@@ -1,240 +1,266 @@
-// Glue: the 3D study, the name tags over its objects, and the side panel.
-
 import { mount } from './instruments.js';
+import { mountDisk } from './disk.js';
+import { plotLorenz } from './lorenz.js';
+import { setupPattern } from './pattern.js';
 
 const html = document.documentElement;
-const inWorld = () => html.dataset.mode === 'world';
-const works = [...document.querySelectorAll('.work')];
-const canvas = document.getElementById('world');
-let world = null;
-
-/* -------------------------------------------------------------------- tags */
-
-const tagBox = document.getElementById('tags');
-const tags = new Map();
-for (const w of works) {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'tag';
-  b.dataset.open = w.id;
-  b.innerHTML = `<b>${w.dataset.short}</b><span>${w.dataset.meta}</span>`;
-  tagBox.appendChild(b);
-  tags.set(w.id, b);
-}
-// The two things in the room that do something else.
-for (const x of [{ id: 'telescope', short: 'Telescope', meta: 'Look at the black hole' }, { id: 'lamp', short: 'Lamp', meta: 'On, off', quiet: true }]) {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = x.quiet ? 'tag tag--quiet' : 'tag';
-  b.dataset.act = x.id;
-  b.innerHTML = `<b>${x.short}</b><span>${x.meta}</span>`;
-  tagBox.appendChild(b);
-  tags.set(x.id, b);
-}
-
-let hovered = null;
-let measure = true; // tag sizes are read only when something could have changed them
-const boxes = new Map();
-function onHover(id) {
-  if (hovered && tags.get(hovered)) tags.get(hovered).classList.remove('is-hot');
-  hovered = id;
-  if (id && tags.get(id)) tags.get(id).classList.add('is-hot');
-  measure = true;
-}
-tagBox.addEventListener('pointerover', () => { measure = true; });
-tagBox.addEventListener('pointerout', () => { measure = true; });
-addEventListener('resize', () => { measure = true; });
-if (document.fonts) document.fonts.ready.then(() => { measure = true; });
-
-// Each tag stands on a stem over its object. With all of them showing, a tag that
-// would cover another is raised on a longer stem.
-function onFrame(project) {
-  const all = html.classList.contains('show-tags');
-  if (measure) { for (const [id, el] of tags) boxes.set(id, [el.offsetWidth, el.offsetHeight]); measure = false; }
-  const seen = [];
-  for (const [id, el] of tags) {
-    const p = project(id);
-    if (!p || (all && el.classList.contains('tag--quiet') && !el.classList.contains('is-hot'))) { el.style.visibility = 'hidden'; continue; }
-    el.style.visibility = '';
-    seen.push({ id, el, p });
-  }
-  if (all) seen.sort((a, b) => b.p.y - a.p.y);
-  const placed = [];
-  for (const { id, el, p } of seen) {
-    const [w, h] = boxes.get(id);
-    const x = all ? Math.min(Math.max(p.x, w / 2 + 6), Math.max(w / 2 + 6, innerWidth - w / 2 - 6)) : p.x;
-    let stem = 16;
-    if (all) {
-      for (let pass = 0; pass < 9; pass++) {
-        const hit = placed.find((r) => x - w / 2 < r.x1 + 5 && x + w / 2 > r.x0 - 5 && p.y - stem > r.y0 - 4 && p.y - stem - h < r.y1 + 4);
-        if (!hit) break;
-        stem = p.y - hit.y0 + 5;
-      }
-      placed.push({ x0: x - w / 2, x1: x + w / 2, y0: p.y - stem - h, y1: p.y - stem });
-    }
-    el.style.transform = `translate3d(${x.toFixed(1)}px, ${(p.y - stem).toFixed(1)}px, 0) translate(-50%, -100%)`;
-    const key = `${Math.round(stem)}|${Math.round(p.x - x)}`;
-    if (el.dataset.stem !== key) {
-      el.dataset.stem = key;
-      el.style.setProperty('--stem', `${Math.round(stem)}px`);
-      el.style.setProperty('--lean', `${Math.round(p.x - x)}px`);
-    }
-  }
-}
-
-/* ------------------------------------------------------------------- panel */
-
+const pages = [...document.querySelectorAll('.doc > article')];
+const about = document.getElementById('about');
+const desk = [...pages, about];
 const panel = document.getElementById('panel');
 const slot = panel.querySelector('.panel__body');
 const counter = panel.querySelector('[data-panel-count]');
-let opened = null, home = null;
+const masthead = document.querySelector('.masthead');
+const sections = [...document.querySelectorAll('[data-page]'), ...pages];
+const nav = [...masthead.querySelectorAll('nav a')];
+let current;
+const studyLink = document.querySelector('[data-study]');
+const telescopeLink = document.querySelector('[data-telescope]');
+const studyError = document.querySelector('.study-error');
+const inStudy = () => html.dataset.mode === 'world';
+let world, studyRequest;
+let opened = null;
+let origin;
 
+// An article is a regular page. The 3D study borrows the same DOM node
+// for a side panel and puts it back, including any experiment in progress.
+const parent = article => ['er-epr','magic','answer-key-1','answer-key-2'].includes(article.id) ? 'work' : 'projects';
+for (const article of pages) {
+  const back = document.createElement('a');
+  back.className = 'return-link';
+  back.href = '#' + parent(article);
+  back.textContent = parent(article) === 'work' ? '← Research' : '← Projects';
+  article.append(back);
+}
+html.classList.add('enhanced');
+
+function supportsStudy() {
+  if (!HTMLScriptElement.supports?.('importmap')) return false;
+  try {
+    // WebGL2RenderingContext can exist even when GPU access has been disabled.
+    const test = document.createElement('canvas').getContext('webgl2');
+    test?.getExtension('WEBGL_lose_context')?.loseContext();
+    return !!test;
+  } catch { return false; }
+}
+function offerStudy(available) {
+  studyLink.hidden = studyLink.parentElement.hidden = telescopeLink.hidden = !available;
+  const photo = document.querySelector('[data-photo]');
+  if (available) photo.href = '#study';
+  else photo.removeAttribute('href');
+}
+offerStudy(supportsStudy());
+setupPattern();
+
+function switchPage(id, focus = false) {
+  const next = sections.find(page => page.id === id) || sections[0];
+  if (next === current && !focus) return;
+  current = next;
+  for (const page of sections) page.hidden = page !== current;
+  for (const link of nav) {
+    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'page');
+    else if (pages.includes(current) && link.hash === '#' + parent(current)) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  const heading = current.querySelector('h1, h2');
+  document.title = current.id === 'home' ? 'Erin Krasniqi' : heading.textContent + ' · Erin Krasniqi';
+  if (pages.includes(current)) mount(current);
+  if (focus) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
+const copy = document.querySelector('[data-copy]');
+if (navigator.clipboard?.writeText) {
+  copy.hidden = false;
+  const status = document.querySelector('.copy-state');
+  const icon = copy.querySelector('use');
+  let timeout;
+  copy.addEventListener('click', async () => {
+    const address = document.querySelector('.email-row a').firstChild.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(address);
+      status.textContent = 'Email address copied';
+      icon.setAttribute('href', '#check');
+    } catch {
+      status.textContent = 'Select the address to copy it manually.';
+    }
+    clearTimeout(timeout);
+    timeout = setTimeout(() => { status.textContent = ''; icon.setAttribute('href', '#copy'); }, 2500);
+  });
+}
+
+/* In the study only */
+const mobileStudy = matchMedia('(max-width: 760px)');
+function layoutReader() {
+  if (opened && world && inStudy()) {
+    const covered = mobileStudy.matches ? { bottom: innerHeight - panel.offsetTop } : { right: innerWidth - panel.offsetLeft };
+    world.focus(opened.id, covered);
+  }
+}
+window.addEventListener('resize', layoutReader);
 function putBack() {
   if (!opened) return;
-  home.parent.insertBefore(opened, home.next);
+  origin.replaceWith(opened);
+  opened.hidden = opened !== current;
   opened = null;
 }
-
-function openPanel(id) {
-  const work = document.getElementById(id);
-  if (!work || !work.classList.contains('work')) return;
-  if (opened === work) return;
+function showArticle(article) {
+  if (opened === article) return;
   putBack();
-  home = { parent: work.parentNode, next: work.nextSibling };
-  slot.appendChild(work);
-  opened = work;
-  panel.dataset.side = work.dataset.side;
-  counter.textContent = `${works.indexOf(work) + 1} / ${works.length}`;
+  article.hidden = false;
+  origin = document.createComment(article.id);
+  article.replaceWith(origin);
+  opened = article;
+  slot.append(article);
+  counter.textContent = (desk.indexOf(article)+1) + ' / ' + desk.length;
+  panel.setAttribute('aria-label', article.dataset.short);
   if (!panel.open) panel.showModal();
+  slot.focus({ preventScroll: true });
   slot.scrollTop = 0;
-  html.classList.add('is-reading', 'has-picked');
-  history.replaceState(null, '', '#' + id);
-  mount(work);
-  aim();
+  mount(article);
+  layoutReader();
 }
-
-// Tell the camera how much of the view the sheet covers, so the object lands in what is left.
-function aim() {
-  if (!world || !opened) return;
-  const side = panel.offsetHeight > innerHeight * 0.85;
-  world.focus(opened.id, side ? { right: innerWidth - panel.offsetLeft } : { bottom: innerHeight - panel.offsetTop });
-}
-addEventListener('resize', aim);
-
-function stepPanel(by) {
+function hideArticle() {
   if (!opened) return;
-  openPanel(works[(works.indexOf(opened) + by + works.length) % works.length].id);
-}
-
-panel.addEventListener('close', () => {
+  panel.close();
   putBack();
-  html.classList.remove('is-reading');
-  history.replaceState(null, '', location.pathname + location.search);
-  if (world) world.blur();
-});
-panel.addEventListener('click', (e) => { if (e.target === panel) panel.close(); });
-panel.querySelector('[data-panel-close]').addEventListener('click', () => panel.close());
-panel.querySelector('[data-panel-prev]').addEventListener('click', () => stepPanel(-1));
-panel.querySelector('[data-panel-next]').addEventListener('click', () => stepPanel(1));
-panel.addEventListener('keydown', (e) => {
-  if (e.target.closest('input, [role="slider"]')) return;
-  if (e.key === 'ArrowRight') stepPanel(1);
-  if (e.key === 'ArrowLeft') stepPanel(-1);
-});
-
-document.addEventListener('click', (e) => {
-  const opener = e.target.closest('[data-open]');
-  if (opener) { openPanel(opener.dataset.open); return; }
-  const doer = e.target.closest('[data-act]');
-  if (doer) { if (world) world.act(doer.dataset.act); return; }
-  if (e.target.closest('[data-gaze-close]')) { if (world) world.gaze(false); return; }
-  const link = e.target.closest('a[href^="#"]');
-  if (!link || !inWorld()) return;
-  const target = document.getElementById(link.getAttribute('href').slice(1));
-  if (target && target.classList.contains('work')) { e.preventDefault(); openPanel(target.id); }
-});
-
-/* --------------------------------------------------------------- telescope */
-
-function onGaze(on) {
-  html.classList.toggle('is-gazing', on);
-  if (on) html.classList.add('has-picked');
+  world?.blur();
 }
-addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && world && html.classList.contains('is-gazing')) world.gaze(false);
+function openArticle(id, replace = false) {
+  const article = desk.find(item => item.id === id);
+  if (!article || !inStudy()) return;
+  if (replace || opened) history.replaceState({study:true}, '', '#' + id);
+  else history.pushState({study:true}, '', '#' + id);
+  showArticle(article);
+}
+function closeArticle() {
+  history.back();
+}
+function step(by) {
+  const index = (desk.indexOf(opened) + by + desk.length) % desk.length;
+  openArticle(desk[index].id, true);
+}
+panel.addEventListener('cancel', e => { e.preventDefault(); closeArticle(); });
+panel.addEventListener('click', e => {
+  if (e.target === panel || e.target.closest('[data-panel-close]')) closeArticle();
+});
+panel.querySelector('[data-panel-prev]').addEventListener('click', () => step(-1));
+panel.querySelector('[data-panel-next]').addEventListener('click', () => step(1));
+panel.addEventListener('keydown', e => {
+  if (e.target.closest('input, [role="slider"]') || e.altKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
 });
 
-/* ------------------------------------------------------------- instruments */
-
-const seen = new IntersectionObserver((entries) => {
-  for (const entry of entries) if (entry.isIntersecting) mount(entry.target);
-}, { rootMargin: '200px' });
-document.querySelectorAll('[data-instrument]').forEach((el) => seen.observe(el));
-
-/* -------------------------------------------------------------------- mode */
-
-const modeButton = document.querySelector('[data-mode-toggle]');
-const labelButton = document.querySelector('[data-labels]');
-const canRender = html.dataset.webgl === 'yes';
-
-function setMode(mode) {
-  if (panel.open) panel.close();
-  if (world) world.gaze(false);
-  html.dataset.mode = mode;
-  try { localStorage.setItem('view', mode); } catch (e) { /* private browsing */ }
-  modeButton.textContent = mode === 'world' ? 'List view' : '3D view';
-  labelButton.hidden = mode !== 'world';
-  scrollTo({ top: 0, behavior: 'instant' });
-  if (mode === 'world') enterWorld(); else if (world) world.setRunning(false);
+/* The study is optional. Keep three.js, fonts and the shader out of the landing path. */
+function runStudy() {
+  world?.setRunning(inStudy() && !document.hidden);
 }
-
-async function enterWorld() {
-  if (world) { world.setRunning(true); return; }
-  html.classList.add('is-loading');
+document.addEventListener('visibilitychange', runStudy);
+async function enterStudy() {
+  if (studyLink.hidden) {
+    unavailableStudy();
+    return;
+  }
+  if (inStudy()) {
+    world?.gaze(location.hash === '#telescope');
+    return;
+  }
+  html.dataset.mode = 'world';
+  document.querySelector('[data-exit]').focus({ preventScroll: true });
   try {
-    const { createWorld } = await import('./world.js');
-    world = await createWorld(canvas, { onPick: openPanel, onHover, onFrame, onGaze });
-    html.classList.add('is-ready');
-    measure = true; // the tags have just become visible, so they have sizes now
-    performance.mark('world-ready');
-    followHash();
-  } catch (err) {
-    console.warn('3D view unavailable, showing the list instead.', err);
-    html.dataset.webgl = 'no';
-    modeButton.hidden = true;
-    setMode('list');
-  } finally {
-    html.classList.remove('is-loading');
+    if (!studyRequest) studyRequest = import('./study.js').then(mod => mod.mountStudy(openArticle));
+    world = await studyRequest;
+    runStudy();
+    if (inStudy() && location.hash === '#telescope') world.gaze(true);
+    layoutReader();
+  } catch (error) {
+    console.warn('Study unavailable', error);
+    studyRequest = null;
+    if (!inStudy()) return;
+    unavailableStudy();
   }
 }
-
-if (canRender) {
-  modeButton.hidden = false;
-  modeButton.addEventListener('click', () => setMode(inWorld() ? 'list' : 'world'));
-  modeButton.textContent = inWorld() ? 'List view' : '3D view';
-  labelButton.hidden = !inWorld();
-  labelButton.addEventListener('click', () => {
-    const on = !html.classList.contains('show-tags');
-    html.classList.toggle('show-tags', on);
-    labelButton.setAttribute('aria-pressed', String(on));
-    measure = true;
-  });
-  // On a touch screen there is no hover, so the names start switched on.
-  if (matchMedia('(hover: none)').matches) {
-    html.classList.add('show-tags');
-    labelButton.setAttribute('aria-pressed', 'true');
-    document.querySelector('.hint').textContent = 'Drag to look around · tap anything on the desk';
-  }
+function unavailableStudy() {
+  hideArticle();
+  leaveStudy();
+  offerStudy(false);
+  studyError.textContent = 'The 3D study needs WebGL 2. You can still try the experiments below.';
+  studyError.hidden = false;
+  history.replaceState(null, '', '#work');
+  switchPage('work', true);
+}
+function leaveStudy() {
+  if (!inStudy()) return;
+  world?.gaze(false);
+  html.dataset.mode = 'portfolio';
+  runStudy();
+}
+function exitStudy(hash) {
+  leaveStudy();
+  history.replaceState(null, '', hash);
+  switchPage(hash.slice(1), true);
+  if (hash === '#home') document.querySelector('.mark').focus({ preventScroll: true });
 }
 
-// A link straight to one piece of work opens it.
-function followHash() {
+function followLocation() {
   const id = location.hash.slice(1);
-  if (!id || !inWorld() || (opened && opened.id === id)) return;
-  openPanel(id);
+  const study = id === 'study' || id === 'telescope' || history.state?.study;
+  const article = study && desk.find(item => item.id === id);
+  if (!article) hideArticle();
+  if (!current) switchPage('home');
+  if (study) {
+    enterStudy();
+    if (article && inStudy()) showArticle(article);
+    return;
+  }
+  leaveStudy();
+  const link = { research: 'work', personal: 'about', contact: 'home' }[id] || id;
+  switchPage(link);
+  if (id === 'contact') document.getElementById('contact').scrollIntoView();
 }
-addEventListener('hashchange', followHash);
+window.addEventListener('popstate', followLocation);
+window.addEventListener('hashchange', followLocation);
 
-document.addEventListener('visibilitychange', () => { if (world && inWorld()) world.setRunning(!document.hidden); });
-
-if (inWorld()) enterWorld();
+document.addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a || !a.getAttribute('href')?.startsWith('#') || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const id = a.hash.slice(1);
+  if (a.hasAttribute('data-exit')) {
+    e.preventDefault();
+    exitStudy(a.hash);
+  } else if (id === 'study' || id === 'telescope') {
+    e.preventDefault();
+    history.pushState(null, '', a.hash);
+    followLocation();
+  } else if (inStudy() && desk.some(article => article.id === id)) {
+    e.preventDefault();
+    openArticle(id);
+  } else if (sections.some(section => section.id === id)) {
+    e.preventDefault();
+    if (location.hash !== a.hash) history.pushState({from: current.id}, '', a.hash);
+    switchPage(id, true);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+  if (html.classList.contains('is-gazing')) world?.gaze(false);
+  else if (inStudy()) exitStudy('#home');
+  else if (pages.includes(current)) {
+    if (history.state?.from) history.back();
+    else {
+      history.replaceState(null, '', '#' + parent(current));
+      switchPage(parent(current), true);
+    }
+  }
+});
+followLocation();
+const plate = document.querySelector('.plate');
+plate.hidden = false;
+mountDisk(plate);
+const lorenz = document.querySelector('.lorenz');
+plotLorenz(lorenz);
+document.querySelector('[data-compare]').hidden = lorenz.hidden;
