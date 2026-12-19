@@ -89,7 +89,7 @@ ${authors.map(a=>`<meta name="citation_author" content="${esc(a)}">`).join('\n')
     ${latest.contributions?`<h2>How I worked on this</h2>\n    ${paragraphs(latest.contributions)}`:''}
   </article>
   ${history?`<section id="versions"><h2>Earlier versions</h2>\n${history}\n  </section>`:''}
-  <footer><a href="../../#articles">← All articles</a></footer>
+  <footer><a href="../../#articles">← All articles</a><small style="display:block;text-align:center;margin-top:1rem;color:#555">Cookie-free analytics by <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a></small></footer>
 </main>
 </body>
 </html>

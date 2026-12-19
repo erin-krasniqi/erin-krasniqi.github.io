@@ -1,5 +1,5 @@
 (() => {
-  const site = '';
+  const site = 'erinkrasniqi';
   if (!site || location.hostname !== 'erin-krasniqi.github.io' ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1' ||
       navigator.webdriver || window.top !== window) return;
