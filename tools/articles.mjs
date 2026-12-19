@@ -75,6 +75,7 @@ ${authors.map(a=>`<meta name="citation_author" content="${esc(a)}">`).join('\n')
 <link rel="canonical" href="${esc(href(dir))}">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../css/site.css">
+<script defer src="../../js/analytics.js"></script>
 </head>
 <body>
 <main class="article-page">

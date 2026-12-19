@@ -91,7 +91,6 @@ body, .article-page {font: 1.24rem/1.42 Garamond, Georgia, serif;color:#171719}
 .page h1 {font:700 clamp(2.45rem,7vw,3.6rem)/1.2 Bodoni,Georgia,serif;letter-spacing:-.035em;margin-bottom:.35rem}
 address {flex-direction:row;justify-content:center;gap:.1rem 1.15rem;margin:.35rem auto 0;font-size:1.09rem}
 address a:first-child {margin:0}
-.bridge {display:block;width:min(76%,20rem);height:auto;margin:1.75rem auto 1.25rem}
 h2 {font:bold 1.65rem/1.2 Garamond,Georgia,serif;margin:0 0 .55rem}
 .page section {margin-top:1.85rem}
 h3 {font:1.34rem/1.22 Garamond,Georgia,serif}
@@ -100,5 +99,7 @@ p+p {margin-top:.77em}
 @media(max-width:540px){
  body {font-size:1.15rem}
  address {font-size:1rem;column-gap:.9rem}
- .bridge {margin:1.1rem auto}
 }
+
+.page header {margin-bottom:1.85rem}
+.page footer {font:inherit;margin-top:2rem}
